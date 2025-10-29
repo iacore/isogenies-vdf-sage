@@ -3,7 +3,7 @@
 https://eprint.iacr.org/2019/166.pdf
 
 # How to compute our VDF ?
-`sage main.py -s PSIZE --PROTOCOL -T NBITERATIONS`
+`./main.py -s PSIZE --PROTOCOL -T NBITERATIONS`
 where:
 - `PROTOCOL` is `fp` or `fp2`
 - `PSIZE` is `p14-toy`, `p89-toy` or `p1506`

@@ -1,4 +1,4 @@
-#!/usr/bin/env sage
+#!/usr/bin/env python
 # -*- coding: utf-8 -*-
 
 import sys
@@ -6,7 +6,7 @@ sys.path.insert(0, "isogenies-vdf")
 import verifiabledelayfunction
 from setup import SETUPS, setup_list
 import argparse, logging
-from sage.misc.misc import cputime
+from sage.misc.timing import cputime
 
 parser = argparse.ArgumentParser()
 parser.add_argument("-s", "--setup", type=str, default="p14-toy",
