@@ -1,7 +1,8 @@
 # -*- coding: utf-8 -*- 
 from copy import copy
+from abc import ABC, abstractmethod
 
-class VerifiableDelayFunction:
+class VerifiableDelayFunction(ABC):
     def __init__(self, method, strategy, curve, delay):
         self.method = method
         self.strategy = strategy
@@ -11,7 +12,15 @@ class VerifiableDelayFunction:
     def __repr__(self):
         return 'Verifiable delay function with delay ' + repr(self.delay)
 
-    __str__ = __repr__
+    @abstractmethod
+    def setup(self): pass
+
+    @abstractmethod
+    def evaluate(self, Q, dualKernels): pass
+    
+    @abstractmethod
+    def verify(self, P, phiP, Q, Tr_hat_phiQ): pass
+    
 
     def setup_walk(self, extensionDegree, P, stop, conditionP4=True) :
         '''

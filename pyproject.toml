@@ -1,0 +1,7 @@
+[tool.mypy]
+ignore_missing_imports = true
+
+# does not work
+#[[tool.mypy.overrides]]
+#module = ["sage", "sage.rings.finite_rings.finite_field_constructor"]
+#ignore_missing_imports = true

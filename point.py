@@ -292,23 +292,23 @@ class Point:
         l = k
         i = 0
         images = listOfPoints
-        queue1 = deque()
-        queue1.append([k, self])
+        queue1 : deque[tuple[int, Point]] = deque()
+        queue1.append((k, self))
         while len(queue1) != 0 and l > stop :
             [h, P] = queue1.pop()
             if h == 1 :
-                queue2 = deque()
+                queue2 : deque[tuple[int, Point]] = deque()
                 while len(queue1) != 0 :
                     [h, Q] = queue1.popleft()
                     [Q] = P.isogeny_degree4([Q])
-                    queue2.append([h-1, Q])
+                    queue2.append((h-1, Q))
                 queue1 = queue2
                 images = P.isogeny_degree4(images)
                 l -=  1
             elif strategy[i] > 0 and strategy[i] < h :
-                queue1.append([h, P])
+                queue1.append((h, P))
                 P = 4**(strategy[i]) * P
-                queue1.append([h-strategy[i], P])
+                queue1.append((h-strategy[i], P))
                 i += 1
             else :
                 raise RuntimeError('There is a problem in the isogeny computation.')

@@ -20,7 +20,7 @@ class Fp2VerifiableDelayFunction(VerifiableDelayFunction):
         self.delay = Delta
         # this is the strategy computation given in Luca De Feo's answer on crypto.stackexchange.com
         # it could be hard-coded.
-        S = { 1: [] }
+        S : dict[int, list[int]] = { 1: [] }
         C = { 1: 0 }
         p = 1
         q = 1

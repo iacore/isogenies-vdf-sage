@@ -51,7 +51,7 @@ class Curve:
             * extension_field an integer
             * twist a boolean
             OUTPUT:
-            * R a point of the curve or its twist, of order 2**k, defined over \F_{p^k}, given in the Montgomery model
+            * R a point of the curve or its twist, of order 2**k, defined over F_{p^k}, given in the Montgomery model
         '''
         if (k > self.n) :
             raise RuntimeError('there is no point of order 2^%d over Fp^%d' % (k, extension_field))

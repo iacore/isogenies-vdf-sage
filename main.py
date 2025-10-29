@@ -63,6 +63,7 @@ logging.info('Method: %s', method)
 logging.info('Prime size: %s', pSize)
 logging.info('Number of steps: %s', str(Delta))
 
+VDF : VerifiableDelayFunction
 if protocol == 'fp' :
     VDF = FpVerifiableDelayFunction(method, c, Delta)
 else :
@@ -92,7 +93,8 @@ while e_phiP_Q == 1 :
 
 #EVAL
 time = cputime()
-Tr_hat_phiQ = VDF.evaluate(Q, dualKernels)
+
+VDF = VDF.evaluate(Q, dualKernels)
 time = cputime(time)
 print('eval timing: %.5f seconds.' % time)
 logging.info('Evaluation:\t\t\t%s seconds', str(time))
